@@ -1,0 +1,213 @@
+﻿@page "/monkeys"
+@* css for monkey card hover effect *@
+<style>
+    .monkey-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+    }
+
+        .monkey-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.25);
+        }
+</style>
+
+<!-- Page heading -->
+<h2 style="color:#e67e22;">Monkeys</h2>
+
+<!-- Check if monkey list is empty -->
+@if (monkeys.Count == 0)
+{
+    <p>No monkeys found</p>
+}
+else
+{
+    <!-- Container for all monkey cards -->
+    <div style="display:flex; flex-wrap:wrap; gap:20px;">
+
+        <!-- Loop through each monkey in the list -->
+        @foreach (var m in monkeys)
+        {
+            <!-- Monkey card layout -->
+            <div class="monkey-card" 
+                style="
+                        width:380px;
+                        border:1px solid #ddd;
+                        border-radius:12px;
+                        padding:15px;
+                        box-shadow:0 3px 8px rgba(0,0,0,0.15);
+                        background:white;
+                    ">
+                <!-- Monkey image -->
+                <img src="@m.Image" alt="@m.Name"
+                     style="width:100%; height:180px; object-fit:cover; border-radius:10px;" />
+
+                <!-- Monkey name -->
+                <h3 style="margin-top:10px; color:#e67e22">@m.Name</h3>
+
+                <!-- Basic info -->
+                <p><strong>Location:</strong> @m.Location</p>
+                <p><strong>Population:</strong> @m.Population</p>
+
+                <!-- Monkey description -->
+                <p style="font-size:14px; opacity:0.8;">
+                    @m.Details
+                </p>
+
+                <!-- Coordinates -->
+                <p style="font-size:13px; opacity:0.7;">
+                    <strong>Lat:</strong> @m.Latitude<br />
+                    <strong>Long:</strong> @m.Longitude
+                </p>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    // Monkey model class that stores each monkey's information
+    public class Monkey
+    {
+        public string Name { get; set; }        // Monkey name
+        public string Location { get; set; }    // Country/Region
+        public string Details { get; set; }     // Description
+        public string Image { get; set; }       // Image URL
+        public int Population { get; set; }     // Estimated population
+        public double Latitude { get; set; }    // Geographic latitude
+        public double Longitude { get; set; }   // Geographic longitude
+    }
+
+    // List of monkeys with full detailed data
+    List<Monkey> monkeys = new()
+    {
+        new Monkey {
+            Name = "Baboon",
+            Location = "Africa & Asia",
+            Details = "Baboons are African and Arabian Old World monkeys belonging to the genus Papio.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/baboon.jpg",
+            Population = 10000,
+            Latitude = -8.783195,
+            Longitude = 34.508523
+        },
+
+        new Monkey {
+            Name = "Capuchin Monkey",
+            Location = "Central & South America",
+            Details = "Capuchin monkeys are New World monkeys from the subfamily Cebinae.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/capuchin.jpg",
+            Population = 23000,
+            Latitude = 12.769013,
+            Longitude = -85.602364
+        },
+
+        new Monkey {
+            Name = "Blue Monkey",
+            Location = "Central and East Africa",
+            Details = "The blue monkey is a species native to Central and East Africa.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/bluemonkey.jpg",
+            Population = 12000,
+            Latitude = 1.957709,
+            Longitude = 37.297204
+        },
+
+        new Monkey {
+            Name = "Squirrel Monkey",
+            Location = "Central & South America",
+            Details = "Squirrel monkeys belong to the genus Saimiri in the subfamily Saimirinae.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/saimiri.jpg",
+            Population = 11000,
+            Latitude = -8.783195,
+            Longitude = -55.491477
+        },
+
+        new Monkey {
+            Name = "Golden Lion Tamarin",
+            Location = "Brazil",
+            Details = "A small New World monkey species known for its bright reddish-gold coat.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/tamarin.jpg",
+            Population = 19000,
+            Latitude = -14.235004,
+            Longitude = -51.92528
+        },
+
+        new Monkey {
+            Name = "Howler Monkey",
+            Location = "South America",
+            Details = "Howler monkeys are known for their loud howls that can travel for miles.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/alouatta.jpg",
+            Population = 8000,
+            Latitude = -8.783195,
+            Longitude = -55.491477
+        },
+
+        new Monkey {
+            Name = "Japanese Macaque",
+            Location = "Japan",
+            Details = "Also known as the snow monkey, famous for bathing in hot springs.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/macasa.jpg",
+            Population = 1000,
+            Latitude = 36.204824,
+            Longitude = 138.252924
+        },
+
+        new Monkey {
+            Name = "Mandrill",
+            Location = "Cameroon, Gabon & Congo",
+            Details = "A primate closely related to baboons, known for colorful facial features.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/mandrill.jpg",
+            Population = 17000,
+            Latitude = 7.369722,
+            Longitude = 12.354722
+        },
+
+        new Monkey {
+            Name = "Proboscis Monkey",
+            Location = "Borneo",
+            Details = "Known for its long nose and reddish-brown fur, endemic to Borneo.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/borneo.jpg",
+            Population = 15000,
+            Latitude = 0.961883,
+            Longitude = 114.55485
+        },
+
+        new Monkey {
+            Name = "Sebastian",
+            Location = "Seattle",
+            Details = "Lives with James and enjoys adventures and tweeting @MotzMonkeys.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/sebastian.jpg",
+            Population = 1,
+            Latitude = 47.606209,
+            Longitude = -122.332071
+        },
+
+        new Monkey {
+            Name = "Henry",
+            Location = "Phoenix",
+            Details = "Travels the world and posts adventures at @MotzMonkeys.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/henry.jpg",
+            Population = 1,
+            Latitude = 33.448377,
+            Longitude = -112.074037
+        },
+
+        new Monkey {
+            Name = "Red-shanked douc",
+            Location = "Vietnam",
+            Details = "One of the most colorful primates, living in Vietnam's forests.",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/douc.jpg",
+            Population = 1300,
+            Latitude = 16.111648,
+            Longitude = 108.262122
+        },
+
+        new Monkey {
+            Name = "Mooch",
+            Location = "Seattle",
+            Details = "Mooch loves traveling and is a big iOS fan!",
+            Image = "https://raw.githubusercontent.com/jamesmontemagno/app-monkeys/master/Mooch.PNG",
+            Population = 1,
+            Latitude = 47.608013,
+            Longitude = -122.335167
+        }
+    };
+}

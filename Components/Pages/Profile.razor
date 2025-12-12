@@ -1,0 +1,25 @@
+﻿@page  "/profile"
+
+<div style="text-align:center; padding:20px; font-family:Arial;">
+
+    <!-- Student Photo -->
+    <img src="@photoPath" alt="Student Photo"
+         style="width:200px; height:200px; border-radius:50%; object-fit:cover; margin-bottom:20px;" />
+
+    <!-- Student Name -->
+    <h2>@studentName</h2>
+
+    <!-- Course Name -->
+    <p><strong>Course:</strong> @courseName</p>
+
+    <!-- Batch Year -->
+    <p><strong>Batch Year:</strong> @batchYear</p>
+
+</div>
+
+@code {
+    string photoPath = "images/student.jpg";
+    string studentName = "Ram Bahadur";
+    string courseName = ".NET MAUI Hybrid Training";
+    string batchYear = "2025";
+}
